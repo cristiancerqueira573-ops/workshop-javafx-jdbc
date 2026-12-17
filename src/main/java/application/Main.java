@@ -2,7 +2,6 @@ package application;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.ScrollPane;
 import javafx.stage.Stage;
@@ -14,7 +13,7 @@ public class Main extends Application {
     @Override
     public void start(Stage primaryStage) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/gui/MainView.fxml"));
+            FXMLLoader loader = new FXMLLoader(new java.io.File("src/main/java/gui/MainView.fxml").toURI().toURL());
             ScrollPane scrollPane = loader.load();
 
             scrollPane.setFitToWidth(true);
