@@ -1,39 +1,65 @@
 package gui;
 
+import application.Main;
+import gui.util.Alerts;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Node;
+import javafx.scene.Scene;
 import javafx.scene.control.MenuItem;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.VBox;
 
 import java.net.URL;
 import java.util.ResourceBundle;
 
 public class MainViewController implements Initializable {
 
-@FXML
- private MenuItem menuItemSeller;
-@FXML
- private MenuItem menuItemDepartment;
-@FXML
- private MenuItem menuItemAbout;
+    @FXML
+    private MenuItem menuItemSeller;
+    @FXML
+    private MenuItem menuItemDepartment;
+    @FXML
+    private MenuItem menuItemAbout;
 
 
-@FXML
-public void onMenuItemSellerAction(ActionEvent event) {
-    System.out.println("Seller menu item clicked");
-}
+    @FXML
+    public void onMenuItemSellerAction(ActionEvent event) {
+        System.out.println("Seller menu item clicked");
+    }
 
-@FXML
-public void onMenuItemDepartmentAction(ActionEvent event) {
-    System.out.println("Department menu item clicked");
-}
+    @FXML
+    public void onMenuItemDepartmentAction(ActionEvent event) {
+        System.out.println("Department menu item clicked");
+    }
 
-@FXML
-public void onMenuItemAboutAction(ActionEvent event) {
-    System.out.println("About menu item clicked");
-}
+    @FXML
+    public void onMenuItemAboutAction(ActionEvent event) {
+
+        loadView("About.fxml");
+
+    }
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+    }
+
+    private  synchronized  void loadView(String absoluteName) {
+        try {
+            System.out.println(getClass().getResource("/gui/About.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/gui/" + absoluteName));
+            VBox newVBox = loader.load();
+            Scene mainScene = Main.getMainScene();
+            VBox mainVBox = (VBox) ((ScrollPane) mainScene.getRoot()).getContent();
+
+            Node mainMenu = mainVBox.getChildren().get(0);
+            mainVBox.getChildren().clear();
+            mainVBox.getChildren().add(mainMenu);
+            mainVBox.getChildren().addAll(newVBox.getChildren());
+        } catch (Exception e) {
+            Alerts.showAlert("IO Exception", "Error loading view", e.getMessage(), javafx.scene.control.Alert.AlertType.ERROR);
+        }
     }
 }
